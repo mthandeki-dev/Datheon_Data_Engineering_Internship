@@ -1,0 +1,37 @@
+{
+  "player": "Cristiano Ronaldo",
+  "snapshot": "2024-09-05 (900th career goal)",
+  "ballon_dors": [
+    {"year": 2008, "team": "Manchester United"},
+    {"year": 2013, "team": "Real Madrid"},
+    {"year": 2014, "team": "Real Madrid"},
+    {"year": 2016, "team": "Real Madrid"},
+    {"year": 2017, "team": "Real Madrid"}
+  ],
+  "club_trophies": {
+    "Sporting CP": ["Supertaca Candido de Oliveira 2002"],
+    "Manchester United": [
+      "Premier League 2006-07", "Premier League 2007-08", "Premier League 2008-09",
+      "FA Cup 2003-04", "League Cup 2005-06", "League Cup 2008-09",
+      "Community Shield 2007", "Champions League 2007-08", "Club World Cup 2008"
+    ],
+    "Real Madrid": [
+      "La Liga 2011-12", "La Liga 2016-17",
+      "Copa del Rey 2010-11", "Copa del Rey 2013-14",
+      "Supercopa 2012", "Supercopa 2017",
+      "Champions League 2013-14", "Champions League 2015-16",
+      "Champions League 2016-17", "Champions League 2017-18",
+      "UEFA Super Cup 2014", "UEFA Super Cup 2017",
+      "Club World Cup 2014", "Club World Cup 2016", "Club World Cup 2017"
+    ],
+    "Juventus": [
+      "Serie A 2018-19", "Serie A 2019-20",
+      "Coppa Italia 2020-21",
+      "Supercoppa Italiana 2018", "Supercoppa Italiana 2020"
+    ],
+    "Al Nassr": ["Arab Club Champions Cup 2023"]
+  },
+  "country_trophies": {
+    "Portugal": ["UEFA Euro 2016", "UEFA Nations League 2019"]
+  }
+}
