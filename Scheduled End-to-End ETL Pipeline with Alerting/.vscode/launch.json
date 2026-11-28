@@ -5,8 +5,7 @@
     "version": "0.2.0",
     "configurations": [
 
-        extract.py now scrapes the Season Statistics table on ronaldostats.app instead of calling the paid API-Football endpoint. HTML is cached daily under data/raw/scraper/ to avoid repeat requests. config.py drops all API key / SEASONS / PLAYER_ID settings and gains SCRAPER_URL and SCRAPER_CACHE_DIR. transform.py updated to consume the renamed "scraped_stats" key. beautifulsoup4 added to requirements.txt.
-        {
+         {
             "name": "Launch Chrome",
             "request": "launch",
             "type": "chrome",
