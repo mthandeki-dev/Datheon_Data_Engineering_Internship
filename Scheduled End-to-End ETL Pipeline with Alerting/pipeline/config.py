@@ -5,7 +5,6 @@ change without touching code (keys, endpoints, email, schedule) is read
 from the .env file.
 """
 import os
-from datetime import date
 from pathlib import Path
 
 from dotenv import load_dotenv
@@ -23,7 +22,7 @@ def _env_bool(name: str, default: bool) -> bool:
 
 # --- Data locations -------------------------------------------------------
 RAW_DIR = BASE_DIR / "data" / "raw"
-API_RAW_DIR = RAW_DIR / "api"                # every raw API response is saved here
+SCRAPER_CACHE_DIR = RAW_DIR / "scraper"      # daily cached HTML from ronaldostats.app
 PROCESSED_DIR = BASE_DIR / "data" / "processed"
 
 HONOURS_FILE = RAW_DIR / "honours.json"      # Ballon d'Ors and trophies (manual)
@@ -35,36 +34,14 @@ DATABASE_FILE = PROCESSED_DIR / "cr7.db"
 WEBSITE_DIR = BASE_DIR / "website"
 WEBSITE_DATA_FILE = WEBSITE_DIR / "data" / "data.js"   # the site reads this
 
-# --- API-Football (api-football.com / api-sports.io, direct) -------------
-API_KEY = os.getenv("API_FOOTBALL_KEY", "")
-API_BASE_URL = "https://v3.football.api-sports.io"
+# --- Web scraper ----------------------------------------------------------
+SCRAPER_URL = "https://ronaldostats.app/"
 
-# When true, reads from tests/sample_player_response.json instead of calling
-# the live API. Useful for offline development and testing.
+# When true, reads from tests/sample_ronaldostats.html instead of fetching live.
 USE_SAMPLE_DATA = _env_bool("USE_SAMPLE_DATA", False)
-SAMPLE_DATA_FILE = BASE_DIR / "tests" / "sample_player_response.json"
+SAMPLE_DATA_FILE = BASE_DIR / "tests" / "sample_ronaldostats.html"
 
-PLAYER_NAME = "Cristiano Ronaldo"
-PLAYER_ID = os.getenv("PLAYER_ID", "874").strip() or "874"
-
-
-def _current_season(today=None) -> int:
-    """Seasons are named by the year they start. From July we're in a new one."""
-    today = today or date.today()
-    return today.year if today.month >= 7 else today.year - 1
-
-
-def _parse_seasons(raw: str) -> list[int]:
-    if raw.strip():
-        return sorted({int(s) for s in raw.replace(" ", "").split(",") if s})
-    current = _current_season()
-    return [current - 2, current - 1, current]
-
-
-SEASONS = _parse_seasons(os.getenv("SEASONS", ""))
-
-REQUEST_TIMEOUT = 15      # seconds to wait for the API before giving up
-API_CALL_DELAY = 7        # seconds between live calls (free plan: 10 calls/minute)
+REQUEST_TIMEOUT = 20      # seconds to wait for the scrape request before giving up
 
 # --- Email alerts ---------------------------------------------------------
 EMAIL_ENABLED = _env_bool("EMAIL_ENABLED", True)

@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" role="img" aria-labelledby="t">
+  <title id="t">Free-kick stance logo</title>
+  <circle cx="60" cy="60" r="57" fill="#0b3d91"/>
+  <circle cx="60" cy="60" r="51" fill="none" stroke="#ffd100" stroke-width="4"/>
+  <circle cx="60" cy="60" r="45" fill="#0a0a0a"/>
+  <g fill="#ffffff">
+    <circle cx="60" cy="30" r="7"/>
+    <path d="M50 39 Q60 36 70 39 L68 66 L52 66 Z"/>
+    <path d="M50 41 L45 63 L48.5 64 L53 45 Z"/>
+    <path d="M70 41 L75 63 L71.5 64 L67 45 Z"/>
+    <path d="M52 64 L42 92 L47.5 93.5 L58 67 Z"/>
+    <path d="M68 64 L78 92 L72.5 93.5 L62 67 Z"/>
+    <rect x="38" y="91.5" width="11" height="4" rx="2"/>
+    <rect x="71" y="91.5" width="11" height="4" rx="2"/>
+  </g>
+  <circle cx="60" cy="92" r="5.5" fill="#ffd100"/>
+  <path d="M60 88.6 L62.8 90.7 L61.8 94 L58.2 94 L57.2 90.7 Z" fill="#0a0a0a"/>
+</svg>

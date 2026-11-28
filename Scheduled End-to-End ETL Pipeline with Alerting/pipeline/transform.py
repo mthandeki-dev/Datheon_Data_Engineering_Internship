@@ -110,7 +110,7 @@ def _validate(summary: pd.DataFrame, seasons: pd.DataFrame) -> None:
 
 
 def transform(extracted: dict) -> dict:
-    seasons = _clean_seasons(extracted["api_stats"])
+    seasons = _clean_seasons(extracted["scraped_stats"])
     by_team = seasons.groupby("team", as_index=False)[["goals", "assists"]].sum()
     honours = _honours_by_team(extracted["honours"])
 
@@ -135,8 +135,14 @@ def transform(extracted: dict) -> dict:
 
     _validate(summary, seasons)
 
+    # career_goals: best available total per team summed across the whole career.
+    # Teams covered by the API use live data; older teams use the historical CSV.
+    # This is what the website "Career Goals" counter displays.
+    career_goals = int(summary["goals"].fillna(0).astype(int).sum())
+
     totals = {
-        "goals": int(seasons["goals"].sum()),
+        "goals": int(seasons["goals"].sum()),       # API-covered seasons only (alerts/DB)
+        "career_goals": career_goals,               # full career: API + historical CSV
         "assists": int(seasons["assists"].sum()),
         "appearances": int(seasons["appearances"].sum()),
         "ballon_dors": int(summary["ballon_dors"].sum()),
@@ -144,8 +150,11 @@ def transform(extracted: dict) -> dict:
         "country_trophies": int(summary["country_trophies"].sum()),
         "seasons_covered": sorted(int(s) for s in seasons["season"].unique()),
     }
-    logger.info("Transform: %d teams, %d season rows | goals=%d assists=%d (seasons %s)",
-                len(summary), len(seasons), totals["goals"], totals["assists"],
-                totals["seasons_covered"])
+    logger.info(
+        "Transform: %d teams, %d season rows | "
+        "API goals=%d  career goals=%d  assists=%d (seasons %s)",
+        len(summary), len(seasons),
+        totals["goals"], totals["career_goals"], totals["assists"],
+        totals["seasons_covered"])
     return {"summary": summary, "seasons": seasons, "totals": totals,
             "honours": extracted["honours"]}

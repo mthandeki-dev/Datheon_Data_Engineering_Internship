@@ -1,0 +1,33 @@
+{
+    // Use IntelliSense to learn about possible attributes.
+    // Hover to view descriptions of existing attributes.
+    // For more information, visit: https://go.microsoft.com/fwlink/?linkid=830387
+    "version": "0.2.0",
+    "configurations": [
+
+        extract.py now scrapes the Season Statistics table on ronaldostats.app instead of calling the paid API-Football endpoint. HTML is cached daily under data/raw/scraper/ to avoid repeat requests. config.py drops all API key / SEASONS / PLAYER_ID settings and gains SCRAPER_URL and SCRAPER_CACHE_DIR. transform.py updated to consume the renamed "scraped_stats" key. beautifulsoup4 added to requirements.txt.
+        {
+            "name": "Launch Chrome",
+            "request": "launch",
+            "type": "chrome",
+            "url": "http://localhost:8080",
+            "webRoot": "${workspaceFolder}"
+        },
+
+        {
+            "name": "Launch Integrated Browser",
+            "request": "launch",
+            "type": "editor-browser",
+            "url": "http://localhost:8080",
+            "webRoot": "${workspaceFolder}"
+        },
+
+        
+        {
+            "type": "editor-browser",
+            "request": "launch",
+            "name": "Open index.html",
+            "url": "file:///c%3A/Users/Suharni/OneDrive/Documents/Mthandeki/Mthandeki%20Code/Datheon_Data_Engineering_Internship/Scheduled%20End-to-End%20ETL%20Pipeline%20with%20Alerting/website/index.html"
+        }
+    ]
+}

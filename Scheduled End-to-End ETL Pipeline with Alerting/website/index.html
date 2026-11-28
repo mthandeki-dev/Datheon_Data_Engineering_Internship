@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ronaldo · Goal Tracker</title>
+  <meta name="description" content="Cristiano Ronaldo's goals, assists and honours across every club and country, updated daily by an ETL pipeline.">
+  <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- scroll progress bar -->
+  <div class="progress" aria-hidden="true"><span></span></div>
+
+  <header class="site-header">
+    <a class="brand" href="#intro">
+      <img src="assets/logo.svg" alt="" width="38" height="38">
+      <span>Ronaldo <em>Tracker</em></span>
+    </a>
+    <span class="live-pill" id="live-pill">Live data</span>
+  </header>
+
+  <!-- chapter navigation dots (populated by app.js) -->
+  <nav class="dots" aria-label="Chapters"></nav>
+
+  <div id="no-data" class="notice" hidden>
+    No data yet — run <code>python -m pipeline.run</code> from the project folder, then refresh this page.
+  </div>
+
+  <main>
+
+    <!-- ═══════════════════════════════════════════════════════
+         INTRO  –  full-screen hero
+         ═══════════════════════════════════════════════════════ -->
+    <section id="intro" class="pin" data-pin data-title="Intro" style="--len:220vh">
+      <div class="stage">
+        <img class="bg kenburns" src="images/hero-al-nassr.jpg"
+             alt="Ronaldo sprinting in Al Nassr's yellow kit">
+        <div class="shade shade-gradient"></div>
+        <div class="letterbox top"></div>
+        <div class="letterbox bottom"></div>
+        <div class="intro-copy">
+          <p class="eyebrow">Al&nbsp;Nassr · Portugal · Number&nbsp;7</p>
+          <h1 class="mega" aria-label="Ronaldo">
+            <span>R</span><span>O</span><span>N</span><span>A</span><span>L</span><span>D</span><span>O</span>
+          </h1>
+          <p class="lede">Every goal and every assist — pulled from API-Football on a schedule and played back here.</p>
+        </div>
+        <div class="scroll-cue"><span></span>Scroll</div>
+      </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════════════════
+         01  –  THE NUMBERS
+         ═══════════════════════════════════════════════════════ -->
+    <section id="numbers" class="chapter dark" data-title="The numbers">
+      <div class="chapter-head reveal">
+        <span class="chapter-no">01</span>
+        <h2>The numbers</h2>
+        <p id="seasons-line" class="sub">Seasons covered: —</p>
+      </div>
+
+      <div class="numbers-grid">
+        <div class="photo-stack">
+          <figure class="card tilt reveal" style="--r:-4deg">
+            <img src="images/strike-portugal.jpg"
+                 alt="Ronaldo striking the ball for Portugal" data-zoom>
+          </figure>
+          <figure class="card tilt reveal delay" style="--r:5deg">
+            <img src="images/al-nassr-training.jpg"
+                 alt="Ronaldo in Al Nassr training gear" data-zoom>
+          </figure>
+        </div>
+
+        <div class="counters">
+          <div id="change-badge" class="change-badge" hidden></div>
+          <div class="counter reveal">
+            <span class="num" data-count="career_goals">0</span>
+            <span class="label">Career Goals</span>
+          </div>
+          <div class="counter reveal">
+            <span class="num" data-count="assists">0</span>
+            <span class="label">Assists</span>
+          </div>
+          <div class="counter small reveal">
+            <span class="num" data-count="appearances">0</span>
+            <span class="label">Appearances</span>
+          </div>
+          <p class="data-note">
+            Career goals: all clubs &amp; country combined ·
+            Assists &amp; appearances: API-covered seasons
+          </p>
+          <p class="updated">Updated <span id="updated">—</span></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════════════════
+         02  –  CAREER BY TEAM  (horizontal scroll, split layout)
+         Left panel stays fixed. Right panel slides through team
+         cards as you scroll — each card has a different photo.
+         ═══════════════════════════════════════════════════════ -->
+    <section id="career" class="pin career-scroll" data-pin data-title="Career" style="--len:560vh">
+      <div class="career-stage">
+
+        <!-- Left: static heading + dynamic team info -->
+        <div class="career-left">
+          <div class="career-heading reveal">
+            <span class="chapter-no">02</span>
+            <h2>Career<br>by team</h2>
+            <p class="sub">Scroll to journey through every club and country.</p>
+          </div>
+
+          <!-- one .career-info block per team, toggled active by app.js -->
+          <div class="career-info-wrap" id="career-info-wrap">
+            <!-- injected by app.js -->
+          </div>
+
+          <!-- animated big number on the left -->
+          <div class="career-big reveal">
+            <div class="career-big-num" id="career-big-num">—</div>
+            <div class="career-big-label" id="career-big-label">Goals</div>
+          </div>
+
+          <!-- panel progress dots -->
+          <div class="panel-dots" id="panel-dots" role="tablist"
+               aria-label="Career team panels"></div>
+        </div>
+
+        <!-- Right: overflow clip + scrolling track -->
+        <div class="career-right" id="career-right">
+          <div class="career-track" id="career-track">
+            <!-- one .team-panel per team, injected by app.js -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════════════════
+         03  –  SEASON BY SEASON
+         ═══════════════════════════════════════════════════════ -->
+    <section id="seasons" class="chapter light" data-title="Season by season">
+      <div class="chapter-head reveal">
+        <span class="chapter-no">03</span>
+        <h2>Season by season</h2>
+        <p class="sub">Pick a season — bars show goals and assists in each competition.</p>
+      </div>
+      <div class="season-tabs" role="tablist"></div>
+      <div class="season-board">
+        <div class="season-total">
+          <div><b id="season-goals">0</b><span>goals</span></div>
+          <div><b id="season-assists">0</b><span>assists</span></div>
+          <div><b id="season-apps">0</b><span>games</span></div>
+        </div>
+        <div id="season-bars" class="season-bars"></div>
+        <div class="legend">
+          <i class="g"></i>Goals
+          <i class="a"></i>Assists
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════════════════
+         INTERLUDE  –  the stance
+         ═══════════════════════════════════════════════════════ -->
+    <section id="stance" class="pin interlude" data-pin data-title="The stance" style="--len:260vh">
+      <div class="stage">
+        <div class="spotlight"></div>
+        <figure class="stance-photo">
+          <img src="images/free-kick-stance.jpg"
+               alt="Ronaldo in his wide free-kick stance, seen from behind" data-zoom>
+        </figure>
+        <p class="scrub" data-scrub>
+          Feet apart. Shoulders back. Breathe. The whole stadium waits for one strike.
+        </p>
+      </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════════════════
+         04  –  BALLON D'OR
+         ═══════════════════════════════════════════════════════ -->
+    <section id="ballon" class="chapter dark" data-title="Ballon d'Or">
+      <div class="split">
+        <div class="sticky-photo">
+          <figure class="card glow">
+            <img src="images/ballon-dor.jpg"
+                 alt="Ronaldo holding the Ballon d'Or trophy" data-zoom>
+          </figure>
+          <div class="ballon-count">
+            <span class="num" data-count="ballon_dors">0</span>
+            <span>Ballon&nbsp;d'Ors</span>
+          </div>
+        </div>
+        <div>
+          <div class="chapter-head reveal">
+            <span class="chapter-no">04</span>
+            <h2>Ballon d'Or</h2>
+            <p class="sub">The best player in the world. Five times.</p>
+          </div>
+          <ol id="ballon-timeline" class="timeline"></ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════════════════
+         05  –  CLUB TROPHIES
+         ═══════════════════════════════════════════════════════ -->
+    <section id="clubs" class="chapter photo-bg" data-title="Club trophies">
+      <img class="bg parallax" src="images/club-world-cup.jpg"
+           alt="Ronaldo celebrating with a Club World Cup trophy">
+      <div class="shade"></div>
+      <div class="inner">
+        <div class="chapter-head reveal">
+          <span class="chapter-no">05</span>
+          <h2>Club trophies</h2>
+          <p class="sub">
+            <span id="club-total-line">—</span> won across five clubs.
+          </p>
+        </div>
+        <div class="trophy-grid reveal" id="trophy-grid">
+          <!-- injected by app.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════════════════
+         06  –  FOR PORTUGAL
+         ═══════════════════════════════════════════════════════ -->
+    <section id="portugal" class="chapter light" data-title="For Portugal">
+      <div class="chapter-head reveal">
+        <span class="chapter-no">06</span>
+        <h2>For Portugal</h2>
+        <p class="sub">Captain. Record international goalscorer. Champion.</p>
+      </div>
+      <div class="portugal-grid">
+        <figure class="card tall reveal">
+          <img src="images/nations-league.jpg"
+               alt="Ronaldo lifting the UEFA Nations League trophy" data-zoom>
+        </figure>
+        <div class="country-list" id="country-list"></div>
+        <figure class="card tall reveal delay">
+          <img src="images/portugal-rain.jpg"
+               alt="Ronaldo celebrating in the rain for Portugal" data-zoom>
+        </figure>
+      </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════════════════
+         07  –  STILL COUNTING  (history chart)
+         ═══════════════════════════════════════════════════════ -->
+    <section id="finale" class="chapter dark" data-title="Still counting">
+      <div class="finale">
+        <figure class="card reveal">
+          <img src="images/forever.jpg"
+               alt="Ronaldo smiling with his eyes closed in a Portugal shirt" data-zoom>
+        </figure>
+        <div>
+          <div class="chapter-head reveal">
+            <span class="chapter-no">07</span>
+            <h2>Still counting</h2>
+            <p class="sub">Each dot is one pipeline run. The line climbs every time he scores.</p>
+          </div>
+          <div id="chart" class="reveal"></div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <img src="assets/logo.svg" alt="" width="34" height="34">
+    <p>Goals, assists &amp; appearances:
+       <a href="https://www.api-football.com/" target="_blank" rel="noopener">API-Football</a>.
+       Honours: manually maintained <code>honours.json</code>.
+       Unofficial fan project for a data-engineering internship.</p>
+  </footer>
+
+  <!-- lightbox -->
+  <div class="lightbox" id="lightbox" hidden>
+    <button type="button" aria-label="Close">×</button>
+    <img alt="">
+  </div>
+
+  <!-- data.js is written by pipeline/load.py on every run -->
+  <script src="data/data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
