@@ -1,0 +1,36 @@
+{
+  "season": "2018-19",
+  "total_goals": 28,
+  "total_assists": 0,
+  "total_appearances": 43,
+  "competitions": [
+    {
+      "team": "Juventus",
+      "competition": "Serie A",
+      "appearances": 31,
+      "goals": 21,
+      "assists": 0
+    },
+    {
+      "team": "Juventus",
+      "competition": "Continental",
+      "appearances": 9,
+      "goals": 6,
+      "assists": 0
+    },
+    {
+      "team": "Juventus",
+      "competition": "Other",
+      "appearances": 1,
+      "goals": 1,
+      "assists": 0
+    },
+    {
+      "team": "Juventus",
+      "competition": "National Cup",
+      "appearances": 2,
+      "goals": 0,
+      "assists": 0
+    }
+  ]
+}

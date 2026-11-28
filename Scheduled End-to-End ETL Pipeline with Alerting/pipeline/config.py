@@ -57,6 +57,9 @@ SEND_SUMMARY_EVERY_RUN = _env_bool("SEND_SUMMARY_EVERY_RUN", False)
 # --- Schedule -------------------------------------------------------------
 RUN_AT = os.getenv("RUN_AT", "08:00")             # daily run time, 24h HH:MM
 
+# --- Player ---------------------------------------------------------------
+PLAYER_NAME = "Cristiano Ronaldo"
+
 # --- Logs -----------------------------------------------------------------
 LOG_DIR = BASE_DIR / "logs"
 LOG_FILE = LOG_DIR / "pipeline.log"

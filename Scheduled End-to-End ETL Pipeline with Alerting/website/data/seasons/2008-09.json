@@ -1,0 +1,43 @@
+{
+  "season": "2008-09",
+  "total_goals": 26,
+  "total_assists": 0,
+  "total_appearances": 53,
+  "competitions": [
+    {
+      "team": "Manchester United",
+      "competition": "Premier League",
+      "appearances": 33,
+      "goals": 18,
+      "assists": 0
+    },
+    {
+      "team": "Manchester United",
+      "competition": "Continental",
+      "appearances": 12,
+      "goals": 4,
+      "assists": 0
+    },
+    {
+      "team": "Manchester United",
+      "competition": "League Cup",
+      "appearances": 4,
+      "goals": 2,
+      "assists": 0
+    },
+    {
+      "team": "Manchester United",
+      "competition": "National Cup",
+      "appearances": 2,
+      "goals": 1,
+      "assists": 0
+    },
+    {
+      "team": "Manchester United",
+      "competition": "Other",
+      "appearances": 2,
+      "goals": 1,
+      "assists": 0
+    }
+  ]
+}

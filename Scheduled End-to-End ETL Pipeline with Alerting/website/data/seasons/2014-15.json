@@ -1,0 +1,36 @@
+{
+  "season": "2014-15",
+  "total_goals": 61,
+  "total_assists": 0,
+  "total_appearances": 54,
+  "competitions": [
+    {
+      "team": "Real Madrid",
+      "competition": "La Liga",
+      "appearances": 35,
+      "goals": 48,
+      "assists": 0
+    },
+    {
+      "team": "Real Madrid",
+      "competition": "Continental",
+      "appearances": 12,
+      "goals": 10,
+      "assists": 0
+    },
+    {
+      "team": "Real Madrid",
+      "competition": "Other",
+      "appearances": 5,
+      "goals": 2,
+      "assists": 0
+    },
+    {
+      "team": "Real Madrid",
+      "competition": "National Cup",
+      "appearances": 2,
+      "goals": 1,
+      "assists": 0
+    }
+  ]
+}

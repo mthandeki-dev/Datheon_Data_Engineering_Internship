@@ -1,11 +1,10 @@
 """Work out whether Ronaldo's goals or assists went up since the last run.
 
 Why compare season-by-season instead of just comparing two totals?
-The pipeline only fetches a few seasons (see SEASONS). If you add a season
-to SEASONS, or a new season starts, the TOTAL jumps even though he didn't
-score. To avoid false alerts we only compare rows (season + team +
-competition) whose SEASON was also fetched last time. A season seen for the
-first time becomes the baseline for future runs.
+If a new season appears on ronaldostats.app between runs, the total jumps
+even though he didn't score. To avoid false alerts we only compare rows
+(season + team + competition) whose season was also scraped last time.
+A season seen for the first time becomes the baseline for future runs.
 """
 import pandas as pd
 

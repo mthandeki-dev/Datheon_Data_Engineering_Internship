@@ -1,0 +1,29 @@
+{
+  "season": "2017-18",
+  "total_goals": 44,
+  "total_assists": 0,
+  "total_appearances": 44,
+  "competitions": [
+    {
+      "team": "Real Madrid",
+      "competition": "La Liga",
+      "appearances": 27,
+      "goals": 26,
+      "assists": 0
+    },
+    {
+      "team": "Real Madrid",
+      "competition": "Continental",
+      "appearances": 13,
+      "goals": 15,
+      "assists": 0
+    },
+    {
+      "team": "Real Madrid",
+      "competition": "Other",
+      "appearances": 4,
+      "goals": 3,
+      "assists": 0
+    }
+  ]
+}

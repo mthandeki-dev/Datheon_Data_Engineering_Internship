@@ -5,7 +5,7 @@ Targets
 1. SQLite database (data/processed/cr7.db)
    - runs           : one row per pipeline run (success/failure, timing)
    - team_snapshots : the final table, stamped with each run's id
-   - season_stats   : API rows per season/team/competition (used for alerts)
+   - season_stats   : scraped rows per season/team/competition (used for alerts)
    - totals_history : totals per successful run (used for the website chart)
 2. CSV (data/processed/cr7_summary.csv) : latest table, easy to open in Excel
 3. website/data/data.js                 : what the website displays
@@ -133,9 +133,49 @@ def load_to_csv(transformed: dict) -> None:
     logger.info("Wrote %s and %s", config.OUTPUT_CSV.name, seasons_csv.name)
 
 
+def load_season_files(transformed: dict) -> None:
+    """Write one JSON file per season to website/data/seasons/.
+
+    Filename format: {start_year}-{end_2digit}.json  e.g. 2002-03.json
+    Each file contains the season totals and a per-competition breakdown.
+    """
+    seasons_dir = config.WEBSITE_DATA_FILE.parent / "seasons"
+    seasons_dir.mkdir(parents=True, exist_ok=True)
+
+    df = transformed["seasons"]
+    written = 0
+    for season_year, group in df.groupby("season"):
+        start = int(season_year)
+        end   = str(start + 1)[-2:]
+        label = f"{start}-{end}"
+
+        competitions = [
+            {
+                "team":        r.team,
+                "competition": r.competition,
+                "appearances": int(r.appearances),
+                "goals":       int(r.goals),
+                "assists":     int(r.assists),
+            }
+            for r in group.sort_values("goals", ascending=False).itertuples(index=False)
+        ]
+        payload = {
+            "season":            label,
+            "total_goals":       int(group["goals"].sum()),
+            "total_assists":     int(group["assists"].sum()),
+            "total_appearances": int(group["appearances"].sum()),
+            "competitions":      competitions,
+        }
+        out = seasons_dir / f"{label}.json"
+        out.write_text(json.dumps(payload, indent=2, ensure_ascii=False), encoding="utf-8")
+        written += 1
+
+    logger.info("Wrote %d season JSON files to %s", written, seasons_dir)
+
+
 def load_to_website(transformed: dict, change: dict | None = None) -> None:
     """Write website/data/data.js. A .js file (not .json) means the site
-    works by double-clicking index.html, no web server needed."""
+    works by double-clicking index.html, no web server needed for now."""
     df = transformed["summary"].astype(object).where(transformed["summary"].notna(), None)
     payload = {
         "generated_at": _now(),

@@ -1,0 +1,36 @@
+{
+  "season": "2021-22",
+  "total_goals": 24,
+  "total_assists": 0,
+  "total_appearances": 39,
+  "competitions": [
+    {
+      "team": "Manchester United",
+      "competition": "Premier League",
+      "appearances": 30,
+      "goals": 18,
+      "assists": 0
+    },
+    {
+      "team": "Manchester United",
+      "competition": "Continental",
+      "appearances": 7,
+      "goals": 6,
+      "assists": 0
+    },
+    {
+      "team": "Juventus",
+      "competition": "Serie A",
+      "appearances": 1,
+      "goals": 0,
+      "assists": 0
+    },
+    {
+      "team": "Manchester United",
+      "competition": "National Cup",
+      "appearances": 1,
+      "goals": 0,
+      "assists": 0
+    }
+  ]
+}

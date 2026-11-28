@@ -1,0 +1,22 @@
+{
+  "season": "2009-10",
+  "total_goals": 33,
+  "total_assists": 0,
+  "total_appearances": 35,
+  "competitions": [
+    {
+      "team": "Real Madrid",
+      "competition": "La Liga",
+      "appearances": 29,
+      "goals": 26,
+      "assists": 0
+    },
+    {
+      "team": "Real Madrid",
+      "competition": "Continental",
+      "appearances": 6,
+      "goals": 7,
+      "assists": 0
+    }
+  ]
+}

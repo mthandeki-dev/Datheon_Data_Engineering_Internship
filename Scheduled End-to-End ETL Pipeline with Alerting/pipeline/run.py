@@ -38,6 +38,7 @@ def run_pipeline() -> bool:
         previous, previous_at = load.get_previous_season_rows()   # BEFORE saving
         load.load_to_database(run_id, transformed)
         load.load_to_csv(transformed)
+        load.load_season_files(transformed)
 
         logger.info("[4/4] Compare and alert")
         change = None

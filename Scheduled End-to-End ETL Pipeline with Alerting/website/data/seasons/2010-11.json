@@ -1,0 +1,29 @@
+{
+  "season": "2010-11",
+  "total_goals": 53,
+  "total_assists": 0,
+  "total_appearances": 54,
+  "competitions": [
+    {
+      "team": "Real Madrid",
+      "competition": "La Liga",
+      "appearances": 34,
+      "goals": 40,
+      "assists": 0
+    },
+    {
+      "team": "Real Madrid",
+      "competition": "National Cup",
+      "appearances": 8,
+      "goals": 7,
+      "assists": 0
+    },
+    {
+      "team": "Real Madrid",
+      "competition": "Continental",
+      "appearances": 12,
+      "goals": 6,
+      "assists": 0
+    }
+  ]
+}

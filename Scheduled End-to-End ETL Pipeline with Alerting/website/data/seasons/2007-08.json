@@ -1,0 +1,36 @@
+{
+  "season": "2007-08",
+  "total_goals": 42,
+  "total_assists": 0,
+  "total_appearances": 49,
+  "competitions": [
+    {
+      "team": "Manchester United",
+      "competition": "Premier League",
+      "appearances": 34,
+      "goals": 31,
+      "assists": 0
+    },
+    {
+      "team": "Manchester United",
+      "competition": "Continental",
+      "appearances": 11,
+      "goals": 8,
+      "assists": 0
+    },
+    {
+      "team": "Manchester United",
+      "competition": "National Cup",
+      "appearances": 3,
+      "goals": 3,
+      "assists": 0
+    },
+    {
+      "team": "Manchester United",
+      "competition": "Other",
+      "appearances": 1,
+      "goals": 0,
+      "assists": 0
+    }
+  ]
+}

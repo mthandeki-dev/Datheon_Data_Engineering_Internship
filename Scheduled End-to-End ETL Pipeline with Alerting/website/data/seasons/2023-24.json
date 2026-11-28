@@ -1,0 +1,36 @@
+{
+  "season": "2023-24",
+  "total_goals": 50,
+  "total_assists": 0,
+  "total_appearances": 51,
+  "competitions": [
+    {
+      "team": "Al Nassr",
+      "competition": "Saudi Pro League",
+      "appearances": 31,
+      "goals": 35,
+      "assists": 0
+    },
+    {
+      "team": "Al Nassr",
+      "competition": "Continental",
+      "appearances": 9,
+      "goals": 6,
+      "assists": 0
+    },
+    {
+      "team": "Al Nassr",
+      "competition": "Other",
+      "appearances": 7,
+      "goals": 6,
+      "assists": 0
+    },
+    {
+      "team": "Al Nassr",
+      "competition": "National Cup",
+      "appearances": 4,
+      "goals": 3,
+      "assists": 0
+    }
+  ]
+}

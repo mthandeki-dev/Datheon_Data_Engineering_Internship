@@ -1,0 +1,22 @@
+{
+  "season": "2026-27",
+  "total_goals": 11,
+  "total_assists": 0,
+  "total_appearances": 15,
+  "competitions": [
+    {
+      "team": "Al Nassr",
+      "competition": "Saudi Pro League",
+      "appearances": 12,
+      "goals": 9,
+      "assists": 0
+    },
+    {
+      "team": "Al Nassr",
+      "competition": "Continental",
+      "appearances": 3,
+      "goals": 2,
+      "assists": 0
+    }
+  ]
+}

@@ -1,0 +1,43 @@
+{
+  "season": "2022-23",
+  "total_goals": 17,
+  "total_assists": 0,
+  "total_appearances": 35,
+  "competitions": [
+    {
+      "team": "Al Nassr",
+      "competition": "Saudi Pro League",
+      "appearances": 16,
+      "goals": 14,
+      "assists": 0
+    },
+    {
+      "team": "Manchester United",
+      "competition": "Continental",
+      "appearances": 6,
+      "goals": 2,
+      "assists": 0
+    },
+    {
+      "team": "Manchester United",
+      "competition": "Premier League",
+      "appearances": 10,
+      "goals": 1,
+      "assists": 0
+    },
+    {
+      "team": "Al Nassr",
+      "competition": "National Cup",
+      "appearances": 2,
+      "goals": 0,
+      "assists": 0
+    },
+    {
+      "team": "Al Nassr",
+      "competition": "Other",
+      "appearances": 1,
+      "goals": 0,
+      "assists": 0
+    }
+  ]
+}

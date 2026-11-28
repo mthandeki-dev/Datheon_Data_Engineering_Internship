@@ -1,0 +1,36 @@
+{
+  "season": "2006-07",
+  "total_goals": 23,
+  "total_assists": 0,
+  "total_appearances": 53,
+  "competitions": [
+    {
+      "team": "Manchester United",
+      "competition": "Premier League",
+      "appearances": 34,
+      "goals": 17,
+      "assists": 0
+    },
+    {
+      "team": "Manchester United",
+      "competition": "National Cup",
+      "appearances": 7,
+      "goals": 3,
+      "assists": 0
+    },
+    {
+      "team": "Manchester United",
+      "competition": "Continental",
+      "appearances": 11,
+      "goals": 3,
+      "assists": 0
+    },
+    {
+      "team": "Manchester United",
+      "competition": "League Cup",
+      "appearances": 1,
+      "goals": 0,
+      "assists": 0
+    }
+  ]
+}

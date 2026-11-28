@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Ronaldo · Goal Tracker</title>
+  <title>Cristiano Ronaldo Goal Tracker</title>
   <meta name="description" content="Cristiano Ronaldo's goals, assists and honours across every club and country, updated daily by an ETL pipeline.">
   <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -27,9 +27,6 @@
   <!-- chapter navigation dots (populated by app.js) -->
   <nav class="dots" aria-label="Chapters"></nav>
 
-  <div id="no-data" class="notice" hidden>
-    No data yet — run <code>python -m pipeline.run</code> from the project folder, then refresh this page.
-  </div>
 
   <main>
 
@@ -44,11 +41,11 @@
         <div class="letterbox top"></div>
         <div class="letterbox bottom"></div>
         <div class="intro-copy">
-          <p class="eyebrow">Al&nbsp;Nassr · Portugal · Number&nbsp;7</p>
+          <p class="eyebrow">The Greatest Ever · Portugal's Hero · Number&nbsp;7</p>
           <h1 class="mega" aria-label="Ronaldo">
             <span>R</span><span>O</span><span>N</span><span>A</span><span>L</span><span>D</span><span>O</span>
           </h1>
-          <p class="lede">Every goal and every assist — pulled from API-Football on a schedule and played back here.</p>
+          <p class="lede">Every goal and every assist.</p>
         </div>
         <div class="scroll-cue"><span></span>Scroll</div>
       </div>
@@ -79,20 +76,19 @@
         <div class="counters">
           <div id="change-badge" class="change-badge" hidden></div>
           <div class="counter reveal">
-            <span class="num" data-count="career_goals">0</span>
-            <span class="label">Career Goals</span>
+            <span class="num" data-count="goals">0</span>
+            <span class="label">Total Goals</span>
           </div>
           <div class="counter reveal">
             <span class="num" data-count="assists">0</span>
-            <span class="label">Assists</span>
+            <span class="label">Total Assists</span>
           </div>
           <div class="counter small reveal">
             <span class="num" data-count="appearances">0</span>
-            <span class="label">Appearances</span>
+            <span class="label">Total Appearances</span>
           </div>
           <p class="data-note">
-            Career goals: all clubs &amp; country combined ·
-            Assists &amp; appearances: API-covered seasons
+            All clubs &amp; country combined
           </p>
           <p class="updated">Updated <span id="updated">—</span></p>
         </div>
@@ -270,14 +266,6 @@
     </section>
 
   </main>
-
-  <footer>
-    <img src="assets/logo.svg" alt="" width="34" height="34">
-    <p>Goals, assists &amp; appearances:
-       <a href="https://www.api-football.com/" target="_blank" rel="noopener">API-Football</a>.
-       Honours: manually maintained <code>honours.json</code>.
-       Unofficial fan project for a data-engineering internship.</p>
-  </footer>
 
   <!-- lightbox -->
   <div class="lightbox" id="lightbox" hidden>

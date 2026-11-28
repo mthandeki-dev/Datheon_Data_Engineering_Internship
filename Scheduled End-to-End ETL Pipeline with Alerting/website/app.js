@@ -202,13 +202,6 @@
   const totals = data.totals;
   const fmt2   = (n) => (n === null || n === undefined || String(n) === "" ? "—" : fmt(n));
 
-  // career_goals was added in a later pipeline version.
-  // If the loaded data.js pre-dates that change, fall back to the API total
-  // so the counter always shows something sensible.
-  if (totals.career_goals == null) {
-    totals.career_goals = totals.goals;
-  }
-
   /* ── animated count-up numbers ────────────────────────────────────── */
   function countUp(el, target) {
     if (reduceMotion || !target) { el.textContent = fmt(target); return; }
@@ -234,7 +227,7 @@
   const covered = totals.seasons_covered || [];
   const seasonLabel = (s) => `${s}/${String(s + 1).slice(2)}`;
   $("#seasons-line").textContent = covered.length
-    ? `Seasons covered by the API: ${covered.map(seasonLabel).join(", ")}`
+    ? `Seasons covered: ${covered.map(seasonLabel).join(", ")}`
     : "Seasons covered: —";
 
   // Last updated timestamp

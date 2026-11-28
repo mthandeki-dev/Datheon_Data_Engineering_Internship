@@ -1,0 +1,22 @@
+{
+  "season": "2015-16",
+  "total_goals": 51,
+  "total_assists": 0,
+  "total_appearances": 48,
+  "competitions": [
+    {
+      "team": "Real Madrid",
+      "competition": "La Liga",
+      "appearances": 36,
+      "goals": 35,
+      "assists": 0
+    },
+    {
+      "team": "Real Madrid",
+      "competition": "Continental",
+      "appearances": 12,
+      "goals": 16,
+      "assists": 0
+    }
+  ]
+}

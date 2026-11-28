@@ -1,0 +1,36 @@
+{
+  "season": "2003-04",
+  "total_goals": 6,
+  "total_assists": 0,
+  "total_appearances": 40,
+  "competitions": [
+    {
+      "team": "Manchester United",
+      "competition": "Premier League",
+      "appearances": 29,
+      "goals": 4,
+      "assists": 0
+    },
+    {
+      "team": "Manchester United",
+      "competition": "National Cup",
+      "appearances": 5,
+      "goals": 2,
+      "assists": 0
+    },
+    {
+      "team": "Manchester United",
+      "competition": "League Cup",
+      "appearances": 1,
+      "goals": 0,
+      "assists": 0
+    },
+    {
+      "team": "Manchester United",
+      "competition": "Continental",
+      "appearances": 5,
+      "goals": 0,
+      "assists": 0
+    }
+  ]
+}

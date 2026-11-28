@@ -1,0 +1,29 @@
+{
+  "season": "2013-14",
+  "total_goals": 51,
+  "total_assists": 0,
+  "total_appearances": 47,
+  "competitions": [
+    {
+      "team": "Real Madrid",
+      "competition": "La Liga",
+      "appearances": 30,
+      "goals": 31,
+      "assists": 0
+    },
+    {
+      "team": "Real Madrid",
+      "competition": "Continental",
+      "appearances": 11,
+      "goals": 17,
+      "assists": 0
+    },
+    {
+      "team": "Real Madrid",
+      "competition": "National Cup",
+      "appearances": 6,
+      "goals": 3,
+      "assists": 0
+    }
+  ]
+}

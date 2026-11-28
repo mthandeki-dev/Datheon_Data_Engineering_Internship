@@ -4,10 +4,10 @@ Produces
 --------
 summary : one row per team -> team, goals, assists, ballon_dors,
           club_trophies, country_trophies
-seasons : one row per season + team + competition (from the API)
+seasons : one row per season + team + competition (scraped from ronaldostats.app)
 totals  : career-style totals for the dashboard and alerts
 
-For teams whose seasons are not covered by the API, goals are filled from
+For teams whose seasons are not on ronaldostats.app, goals are filled from
 goals_by_team.csv (the historical fallback extracted by extract.py).
 """
 import logging
@@ -33,8 +33,8 @@ def clean_team_name(raw) -> str:
     return config.TEAM_ALIASES.get(simple, raw.strip().title())
 
 
-def _clean_seasons(api_stats: pd.DataFrame) -> pd.DataFrame:
-    df = api_stats.copy()
+def _clean_seasons(scraped_stats: pd.DataFrame) -> pd.DataFrame:
+    df = scraped_stats.copy()
     df["team"] = df["team"].map(clean_team_name)
     df["competition"] = df["competition"].fillna("Unknown").str.strip()
     for col in ("appearances", "goals", "assists"):
@@ -118,7 +118,7 @@ def transform(extracted: dict) -> dict:
     for col in ("ballon_dors", "club_trophies", "country_trophies"):
         df[col] = df[col].fillna(0).astype(int)
 
-    # Teams with honours but no API rows keep goals/assists as NA initially
+    # Teams with honours but no scraped rows keep goals/assists as NA initially
     # so the website shows "—" rather than a misleading zero.
     df["goals"] = df["goals"].astype("Int64")
     df["assists"] = df["assists"].astype("Int64")
@@ -141,7 +141,7 @@ def transform(extracted: dict) -> dict:
     career_goals = int(summary["goals"].fillna(0).astype(int).sum())
 
     totals = {
-        "goals": int(seasons["goals"].sum()),       # API-covered seasons only (alerts/DB)
+        "goals": int(seasons["goals"].sum()),       # scraped seasons only (alerts/DB)
         "career_goals": career_goals,               # full career: API + historical CSV
         "assists": int(seasons["assists"].sum()),
         "appearances": int(seasons["appearances"].sum()),
@@ -152,7 +152,7 @@ def transform(extracted: dict) -> dict:
     }
     logger.info(
         "Transform: %d teams, %d season rows | "
-        "API goals=%d  career goals=%d  assists=%d (seasons %s)",
+        "Scraped goals=%d  career goals=%d  assists=%d (seasons %s)",
         len(summary), len(seasons),
         totals["goals"], totals["career_goals"], totals["assists"],
         totals["seasons_covered"])
